@@ -1,48 +1,159 @@
-# Spotter Route
+# 🌦️ Spotter Weather Routing
 
-Weather-aware truck route planning with a React/Leaflet frontend and Django API. A trip is geocoded, up to three driving alternatives are requested, checkpoint forecasts are sampled at the estimated arrival time, and routes are ranked by severe miles, high-risk miles, weighted average risk, then duration.
+### Weather-Aware Truck Route Optimization
 
-## Run locally
+A full-stack weather-aware truck routing platform built with React, Django, and Python. It analyzes road routes, evaluates forecast conditions at estimated arrival times, and ranks alternatives using weather-related driving risk.
 
-Start the backend from PowerShell:
+## 🚀 Features
 
-```powershell
+- Geocoding of origin and destination
+- Up to three alternative driving routes
+- Weather forecast sampling at route checkpoints
+- Load-aware risk classification
+- Route ranking based on severe miles, high-risk miles, average risk, and duration
+- Interactive Leaflet map with route visualization
+- Checkpoint weather and estimated arrival times
+- Forecast slider supporting 0–48-hour offsets
+- Route comparison and risk analysis
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- React.js
+- JavaScript
+- Leaflet
+- Vite
+
+**Backend**
+- Python
+- Django
+- REST API
+
+**External Services**
+- Open-Meteo Weather API
+- OSRM Routing API
+- OpenStreetMap Nominatim
+- OpenStreetMap Tiles
+
+## 📂 Project Structure
+
+```text
+Spotter-Weather-Routing/
+├── backend/
+│   ├── config/
+│   ├── routing/
+│   ├── manage.py
+│   └── requirements.txt
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   └── package.json
+├── docs/
+│   └── WALKTHROUGH.md
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Run Locally
+
+### Backend
+
+```bash
 cd backend
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m venv .venv
+```
+
+Windows Git Bash:
+
+```bash
+source .venv/Scripts/activate
+```
+
+Install dependencies and start Django:
+
+```bash
+pip install -r requirements.txt
 python manage.py test routing
 python manage.py runserver
 ```
 
-In a second terminal:
+Backend runs by default at `http://127.0.0.1:8000/`.
 
-```powershell
+### Frontend
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the Vite URL (normally `http://localhost:5173`). Set `VITE_API_URL` in the frontend environment to change the API base; the default is `http://127.0.0.1:8000/api`.
+Open the Vite URL, usually `http://localhost:5173`.
 
-## Data sources
+Set `VITE_API_URL` if you need to configure a different backend API base URL.
 
-- Geocoding: OpenStreetMap Nominatim
-- Driving alternatives and geometry: public OSRM demo service
-- Hourly checkpoint conditions: Open-Meteo
-- Basemap: OpenStreetMap tiles
+## 🌍 Data Sources
 
-The app does not require API keys for a local demonstration, but the public services have usage limits and no uptime guarantees. For production hosting, use provider accounts or self-hosted services, set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=false`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, and `VITE_API_URL`, and follow each provider's attribution and usage policies. The forecast provider's hourly horizon may limit useful trip departure dates.
+- **Nominatim:** Geocoding
+- **OSRM:** Driving routes and route geometry
+- **Open-Meteo:** Weather forecasts
+- **OpenStreetMap:** Map tiles
 
-## Risk model
+Public services may impose usage limits and availability restrictions.
 
-At each checkpoint, the worst applicable wind, rain, snow, and load-adjusted wind classification is used. Snowfall from Open-Meteo is converted from centimeters to inches per hour before classification. Route exposure is weighted by checkpoint segment miles; “No Travel” miles count with severe miles for the first recommendation criterion. Forecast slider changes reevaluate weather along the selected corridor at an offset of 0–48 hours. The ranked recommendation remains based on the entered departure time.
+## 📊 Risk Analysis
 
-## API
+Weather conditions are evaluated at route checkpoints using estimated arrival times. Risk assessment considers wind, rainfall, snowfall, and truck load.
 
-- `POST /api/routes/`: `origin`, `destination`, ISO `departure`, `load_lbs`, and `spacing_miles` (10, 25, or 50)
-- `POST /api/weather/`: a route's `checkpoints`, `departure`, `load_lbs`, `duration_seconds`, and `offset_hours` (0–48)
+Routes are ranked using:
+1. Severe and no-travel exposure
+2. High-risk exposure
+3. Average risk
+4. Estimated travel duration
 
-## Deployment and walkthrough
+The forecast offset allows users to inspect changing weather conditions along the selected route.
 
-The repository includes the application and local setup, but does not include deployment credentials, a hosted URL, or a Loom recording. Deploy the Django API and static frontend to your preferred hosts, then record the trip setup, route comparison, map/heatmap, checkpoint ETAs, load threshold behavior, and forecast slider in the walkthrough.
+## 🔌 API Endpoints
+
+### `POST /api/routes/`
+
+Generates and evaluates route alternatives.
+
+### `POST /api/weather/`
+
+Reevaluates checkpoint weather for a route and forecast offset.
+
+## 🧪 Testing
+
+Run backend tests:
+
+```bash
+cd backend
+python manage.py test routing
+```
+
+Build frontend:
+
+```bash
+cd frontend
+npm run build
+```
+
+## 🚀 Deployment
+
+For production deployment, configure environment variables including:
+
+- `DJANGO_SECRET_KEY`
+- `DJANGO_DEBUG`
+- `DJANGO_ALLOWED_HOSTS`
+- `CORS_ALLOWED_ORIGINS`
+- `VITE_API_URL`
+
+Use appropriate hosted services and follow external API usage and attribution requirements.
+
+## 👨‍💻 Author
+
+**Nitin Tripathi**
+
+Weather-aware logistics routing project built with React and Django.
